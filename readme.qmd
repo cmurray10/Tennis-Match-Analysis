@@ -1,0 +1,16 @@
+---
+title: "Identifying Undervalued Tech Stocks"
+format: gfm
+---
+
+## Introduction
+
+
+
+## Data
+
+## Methods
+
+## Results
+
+## Discussion
