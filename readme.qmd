@@ -4,7 +4,7 @@ format: gfm
 ---
 
 ## Introduction
-
+As a big tennis fan, I have always been interested in the effects of the different court types on matches. The tennis world always argues over who is the best on each surface and I find it interesting how each surface can almost be its own seperate sport. I decided to dive into how each court affects matches by looking at their relationships to upsets as well as their relationship to match duration.
 
 
 ## Data
@@ -19,18 +19,25 @@ from plotnine import *
 tennis = pd.read_csv("C:/Users/colin/Downloads/atp_matches_2024.csv")
 ```
 
+After uploading the data I decided to take a look at the different columns using describe. The columns of interest for me are surface, tourney_level, winner_rank, loser_rank, winner_age, and loser_age.
+```{python}
+tennis.describe(include='all')
+```
 ## Methods
 
+The first question I wanted tackle was whether the surface types can contribute to a higher likelihood of upsets. I first created a copy of the dataframe called tennis_ranked where I dropped rows where winnner_rank or loser_rank were missing. I decided to make a copy of it rather than dropping them from the original dataframe because I was assuming that the missing values could simply just be unranked players so I didn't want to completely disregard those matches in future modeling. 
 ```{python}
 tennis_ranked = tennis.dropna(subset=['winner_rank', 'loser_rank'])
 tennis_ranked['Upset'] = (tennis_ranked['winner_rank'] > tennis_ranked['loser_rank']).astype(int)
 ```
 
+I also wanted to look at the overall upset percentage within the dataframe to get a sense of how many upsets were actually occuring.
 ```{python}
 upset_perc = tennis_ranked['Upset'].mean()*100
 print(upset_perc)
 ```
 
+I then decided to then visualize the upsets vs. non-upsets. As expected there is a fair share of upsets but there are far more non-upsets.
 ```{python}
 (ggplot(tennis_ranked, aes(x='factor(Upset)'))
 +geom_bar(fill='blue')
