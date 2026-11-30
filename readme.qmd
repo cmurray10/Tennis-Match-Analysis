@@ -19,17 +19,6 @@ from plotnine import *
 tennis = pd.read_csv("C:/Users/colin/Downloads/atp_matches_2024.csv")
 ```
 
-```{python}
-
-```
-
-```{python}
-
-```
-
-```{python}
-
-```
 ## Methods
 
 ```{python}
@@ -71,7 +60,16 @@ duration = best_of_3.groupby('surface')['minutes'].mean()
 ```
 
 ```{python}
-
+(ggplot(
+    duration.reset_index(), aes(x='surface', y='minutes')
+)
++geom_col(fill='orange')
++labs(title= 'Average Duration Per Court Surface',
+x = 'Court Surface',
+y = 'Duration (Minutes)'
+)
++theme_minimal()
+)
 ```
 
 ## Results
