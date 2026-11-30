@@ -9,6 +9,13 @@ format: gfm
 
 ## Data
 
+```{python}
+import pandas as pd
+```
+```{python}
+
+tennis = pd.read_csv("C:/Users/colin/Downloads/atp_matches_2024.csv")
+```
 ## Methods
 
 ## Results
