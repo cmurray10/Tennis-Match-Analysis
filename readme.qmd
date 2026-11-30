@@ -54,6 +54,26 @@ print(upset_perc)
 + theme_minimal()
 )
 ```
+
+```{python}
+model1 = sm.formula.logit('Upset~C(surface)', data=tennis_ranked)
+fitted_model1 = model1.fit()
+fitted_model1.summary()
+```
+
+```{python}
+best_of_3 = tennis[tennis['best_of'] == 3]
+```
+
+```{python}
+best_of_3= best_of_3.dropna(subset=['minutes'])
+duration = best_of_3.groupby('surface')['minutes'].mean()
+```
+
+```{python}
+
+```
+
 ## Results
 
 ## Discussion
