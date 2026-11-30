@@ -110,6 +110,7 @@ fitted_model3 = model3.fit()
 fitted_model3.summary()
 ```
 
+After seeing the results of the rank difference and surface models, I wanted to investigate to see if the relationship between age difference and match duration changes based on surface type.
 ```{python}
 model4 = sm.formula.ols('minutes~rank_difference*C(surface)', data=best_of_3)
 fitted_model4 = model4.fit()
@@ -128,6 +129,7 @@ fitted_model5 = model5.fit()
 fitted_model5.summary()
 ```
 
+Based on the results of the previous two models, I wanted to further investigate the affects on duration using both age difference and rank difference using a multiple regression model.
 ```{python}
 model6 = sm.formula.ols('minutes~age_diff+rank_difference', data=best_of_3)
 fitted_model6 = model6.fit()
