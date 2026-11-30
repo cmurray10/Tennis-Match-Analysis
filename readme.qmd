@@ -110,8 +110,15 @@ fitted_model6 = model6.fit()
 fitted_model6.summary()
 ```
 
+```{python}
+model7 = sm.formula.logit('Upset~C(tourney_level)', data=tennis_ranked)
+fitted_model7 = model7.fit()
+fitted_model7.summary()
+```
 
+```{python}
 
+```
 ## Results
 
 ## Discussion
