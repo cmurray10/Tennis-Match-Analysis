@@ -11,13 +11,49 @@ format: gfm
 
 ```{python}
 import pandas as pd
+import plotly.express as px
+import statsmodels.api as sm
+from plotnine import *
 ```
 ```{python}
-
 tennis = pd.read_csv("C:/Users/colin/Downloads/atp_matches_2024.csv")
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
 ```
 ## Methods
 
+```{python}
+tennis_ranked = tennis.dropna(subset=['winner_rank', 'loser_rank'])
+tennis_ranked['Upset'] = (tennis_ranked['winner_rank'] > tennis_ranked['loser_rank']).astype(int)
+```
+
+```{python}
+upset_perc = tennis_ranked['Upset'].mean()*100
+print(upset_perc)
+```
+
+```{python}
+(ggplot(tennis_ranked, aes(x='factor(Upset)'))
++geom_bar(fill='blue')
++labs(
+    title = 'Upsets vs Non-Upsets',
+    x = 'Match Result',
+    y = 'Number of Matches'
+)
++scale_x_discrete(labels=['No Upset', 'Upset'])
++ theme_minimal()
+)
+```
 ## Results
 
 ## Discussion
