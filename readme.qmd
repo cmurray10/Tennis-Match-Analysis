@@ -72,6 +72,16 @@ y = 'Duration (Minutes)'
 )
 ```
 
+```{python}
+model2 = sm.formula.ols('minutes~C(surface)', data=best_of_3)
+fitted_model2 = model2.fit()
+fitted_model2.summary()
+```
+
+```{python}
+
+```
+
 ## Results
 
 ## Discussion
