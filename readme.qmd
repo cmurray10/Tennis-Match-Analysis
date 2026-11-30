@@ -136,13 +136,14 @@ fitted_model6 = model6.fit()
 fitted_model6.summary()
 ```
 
-Finally, I wanted to look at whether the different tournament levels have a higher likelihood for an upset. 
+I wanted to look at whether the different tournament levels have a higher likelihood for an upset. 
 ```{python}
 model7 = sm.formula.logit('Upset~C(tourney_level)', data=tennis_ranked)
 fitted_model7 = model7.fit()
 fitted_model7.summary()
 ```
 
+Finally, I wanted to look at the relationship between upsets and tournament level while accounting for surface type and the relationship between upsets and surface type while accounting for tournament level.
 ```{python}
 model8 = sm.formula.logit('Upset~C(tourney_level)+C(surface)', data=tennis_ranked)
 fitted_model8 = model8.fit()
