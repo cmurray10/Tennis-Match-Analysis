@@ -6,6 +6,14 @@ format: gfm
 ## Introduction
 As a big tennis fan, I have always been interested in the effects of the different court types on matches. The tennis world always argues over who is the best on each surface and I find it interesting how each surface can almost be its own seperate sport. I decided to dive into how each court affects matches by looking at their relationships to upsets as well as their relationship to match duration.
 
+Research Questions:
+- Does surface type affect the likelihood of an upset?
+- How does surface type affect the duration of matches?
+- How does player rank difference affect the duration of matches?
+- How does player age difference affect the duration of matches?
+- How do the different tournament levels affect the likelihood of an upset?
+
+
 
 ## Data
 
@@ -19,7 +27,7 @@ from plotnine import *
 tennis = pd.read_csv("C:/Users/colin/Downloads/atp_matches_2024.csv")
 ```
 
-After uploading the data I decided to take a look at the different columns using describe. The columns of interest for me are surface, tourney_level, winner_rank, loser_rank, winner_age, and loser_age.
+After uploading the data I decided to take a look at the different columns using describe. The columns of interest for me are surface, tourney_level, winner_rank, loser_rank, winner_age, and loser_age. The different surface types are grass, clay, or hard. For the tournament levels, M is Masters 1000 which consists of 9 different tournaments where the winner receives 1000 ranking points. G is for Grand Slams which include the Australian Open, French Open (commonly referred to as Roland Garros), Wimbledon, and the US Open. D is the Davis Cup which is essentially the World Cup of tennis. F refers to tour finals. O refers to other events, which for this specific year is the Paris Olympics. Finally, A refers to other ATP events.
 ```{python}
 tennis.describe(include='all')
 ```
@@ -51,21 +59,25 @@ I then decided to then visualize the upsets vs. non-upsets. As expected there is
 )
 ```
 
+After seeing the distribution of upsets vs. non-upsets, I wanted to take a deeper dive into the relationship through a logistic regression. 
 ```{python}
 model1 = sm.formula.logit('Upset~C(surface)', data=tennis_ranked)
 fitted_model1 = model1.fit()
 fitted_model1.summary()
 ```
 
+Next I wanted to start taking a look at the different factors affecting match duration. The first step was to subset the data to only include matches that were best of 3 as the dataset including both best of 3 and best of 5 matches and obviously best of 5 matches take longer than best of 3. I could've left them in but I didn't want any potential bias if some court types tend to have more best of 5 matches than others. 
 ```{python}
 best_of_3 = tennis[tennis['best_of'] == 3]
 ```
 
+I also had to drop any rows that were missing values in the minute column and then I wanted to group by surface and then calculate the mean duration.
 ```{python}
 best_of_3= best_of_3.dropna(subset=['minutes'])
 duration = best_of_3.groupby('surface')['minutes'].mean()
 ```
 
+I wanted to also plot the mean duration for each surface type using a bar chart to get a better feel for the differences before attempting to model it.
 ```{python}
 (ggplot(
     duration.reset_index(), aes(x='surface', y='minutes')
@@ -79,16 +91,19 @@ y = 'Duration (Minutes)'
 )
 ```
 
+I opted to use a linear regression to see the relationship between duration and surface type.
 ```{python}
 model2 = sm.formula.ols('minutes~C(surface)', data=best_of_3)
 fitted_model2 = model2.fit()
 fitted_model2.summary()
 ```
 
+Next, I wanted to look into the relationship between difference in rankings and match duration. I created a new column called rank_difference where I subtracted the winner rank from the loser rank and took the absolute values.
 ```{python}
 best_of_3['rank_difference'] = abs(best_of_3['winner_rank'] - best_of_3['loser_rank'])
 ```
 
+I then used another linear regression model to look at the relationship further. 
 ```{python}
 model3 = sm.formula.ols('minutes~rank_difference', data=best_of_3)
 fitted_model3 = model3.fit()
@@ -101,10 +116,12 @@ fitted_model4 = model4.fit()
 fitted_model4.summary()
 ```
 
+Next, I wanted to look at the relationship between the difference in player ages and match duration. I did this by creating an age_diff column where I subtracted the winner age from the loser age and took the absolute value.
 ```{python}
 best_of_3['age_diff'] = abs(best_of_3['winner_age'] - best_of_3['loser_age'])
 ```
 
+Once again, I opted to use a linear regression model to view the relationship further. 
 ```{python}
 model5 = sm.formula.ols('minutes~age_diff', data=best_of_3)
 fitted_model5 = model5.fit()
@@ -117,6 +134,7 @@ fitted_model6 = model6.fit()
 fitted_model6.summary()
 ```
 
+Finally, I wanted to look at whether the different tournament levels have a higher likelihood for an upset. 
 ```{python}
 model7 = sm.formula.logit('Upset~C(tourney_level)', data=tennis_ranked)
 fitted_model7 = model7.fit()
