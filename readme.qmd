@@ -79,7 +79,13 @@ fitted_model2.summary()
 ```
 
 ```{python}
+best_of_3['rank_difference'] = abs(best_of_3['winner_rank'] - best_of_3['loser_rank'])
+```
 
+```{python}
+model3 = sm.formula.ols('minutes~rank_difference', data=best_of_3)
+fitted_model3 = model3.fit()
+fitted_model3.summary()
 ```
 
 ## Results
