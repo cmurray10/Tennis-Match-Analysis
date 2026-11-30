@@ -88,6 +88,30 @@ fitted_model3 = model3.fit()
 fitted_model3.summary()
 ```
 
+```{python}
+model4 = sm.formula.ols('minutes~rank_difference*C(surface)', data=best_of_3)
+fitted_model4 = model4.fit()
+fitted_model4.summary()
+```
+
+```{python}
+best_of_3['age_diff'] = abs(best_of_3['winner_age'] - best_of_3['loser_age'])
+```
+
+```{python}
+model5 = sm.formula.ols('minutes~age_diff', data=best_of_3)
+fitted_model5 = model5.fit()
+fitted_model5.summary()
+```
+
+```{python}
+model6 = sm.formula.ols('minutes~age_diff+rank_difference', data=best_of_3)
+fitted_model6 = model6.fit()
+fitted_model6.summary()
+```
+
+
+
 ## Results
 
 ## Discussion
