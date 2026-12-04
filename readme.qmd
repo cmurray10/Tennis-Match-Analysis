@@ -77,7 +77,7 @@ best_of_3= best_of_3.dropna(subset=['minutes'])
 duration = best_of_3.groupby('surface')['minutes'].mean()
 ```
 
-I wanted to also plot the mean duration for each surface type using a bar chart to get a better feel for the differences before attempting to model it.
+I wanted to plot the mean duration for each surface type using a bar chart to get a better feel for the differences before attempting to model it.
 ```{python}
 (ggplot(
     duration.reset_index(), aes(x='surface', y='minutes')
@@ -151,4 +151,10 @@ fitted_model8.summary()
 ```
 ## Results
 
+When modeling the relationship between upsets and surface type my overall model p-value was not statistcally significant showing no real relationship between the different court types and the likelihood of an upset. For my surface type and match duration model I had a statistcally significant p-value with clay courts has the longest match duration. However, the R-squared for the model was only 0.011 so surface type does not completely explain differing match durations. I then ran my model on match duration and rank difference and found that rank duration is statistically significant with a coefficient of -0.0167 but it had an R-squared of 0.005 so the relationship was weak overall. In my model exploring the interaction between rank difference and surface type on match duration I found that the interaction between rank difference and grass courts were insignificant. I also found the interaction between rank difference and hard courts to be insignificant. Next I looked at how age difference affects match duration and found that age difference had no affect on match duration. I then looked at a model testing age difference and rank difference together as predictors for match duration and found that rank difference is a much more useful predictor for match duration. After, I looked at how the different tournament levels affected the likelihood of an upset and found that tournament level was a significantly significant predictor and that Grand Slams, Master 1000 matches, and Olympic matches had the lowest odds for an upset. Finally, I looked at combining tournament type and surface type as predictors for upsets and found the model to be significantly significant with tournament level being the stronger predictor. Interestingly, accounting for surface type slightly changed the results for Master 1000s matches, making them no longer statistically significant.
+
 ## Discussion
+
+After running all my model, I found that court surface type was associated with match duration. I also found tournament level to be a solid predictor for upsets. I initially thought that age difference would be a solid predictor for match duration, figuring really old competitors would struggle against younger competitors but I was proven wrong as the model was not significant. I also found that rank difference was a significant for prediciting match duration which makes a lot of sense as someone in the top 10 is usually going to be able to beat someone near rank 100 relatively quickly. 
+
+Some next steps for this project would be to look at these models within a larger data set. This model is only looking at the 2024 season. I would be interested to look at it over a 30 year period to see some of the patterns and how things have changed as well. 

@@ -187,8 +187,8 @@ fitted_model2.summary()
 | Dep. Variable:    | minutes          | R-squared:          | 0.011     |
 | Model:            | OLS              | Adj. R-squared:     | 0.011     |
 | Method:           | Least Squares    | F-statistic:        | 14.07     |
-| Date:             | Wed, 02 Dec 2026 | Prob (F-statistic): | 8.39e-07  |
-| Time:             | 12:56:51         | Log-Likelihood:     | -12064.   |
+| Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 8.39e-07  |
+| Time:             | 14:20:30         | Log-Likelihood:     | -12064.   |
 | No. Observations: | 2444             | AIC:                | 2.413e+04 |
 | Df Residuals:     | 2441             | BIC:                | 2.415e+04 |
 | Df Model:         | 2                |                     |           |
@@ -235,8 +235,8 @@ fitted_model3.summary()
 | Dep. Variable:    | minutes          | R-squared:          | 0.005     |
 | Model:            | OLS              | Adj. R-squared:     | 0.005     |
 | Method:           | Least Squares    | F-statistic:        | 12.77     |
-| Date:             | Wed, 02 Dec 2026 | Prob (F-statistic): | 0.000360  |
-| Time:             | 12:56:51         | Log-Likelihood:     | -11873.   |
+| Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 0.000360  |
+| Time:             | 14:20:30         | Log-Likelihood:     | -11873.   |
 | No. Observations: | 2404             | AIC:                | 2.375e+04 |
 | Df Residuals:     | 2402             | BIC:                | 2.376e+04 |
 | Df Model:         | 1                |                     |           |
@@ -274,8 +274,8 @@ fitted_model4.summary()
 | Dep. Variable:    | minutes          | R-squared:          | 0.017     |
 | Model:            | OLS              | Adj. R-squared:     | 0.014     |
 | Method:           | Least Squares    | F-statistic:        | 8.068     |
-| Date:             | Wed, 02 Dec 2026 | Prob (F-statistic): | 1.47e-07  |
-| Time:             | 12:56:51         | Log-Likelihood:     | -11859.   |
+| Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 1.47e-07  |
+| Time:             | 14:20:30         | Log-Likelihood:     | -11859.   |
 | No. Observations: | 2404             | AIC:                | 2.373e+04 |
 | Df Residuals:     | 2398             | BIC:                | 2.377e+04 |
 | Df Model:         | 5                |                     |           |
@@ -325,8 +325,8 @@ fitted_model5.summary()
 | Dep. Variable:    | minutes          | R-squared:          | 0.001     |
 | Model:            | OLS              | Adj. R-squared:     | 0.000     |
 | Method:           | Least Squares    | F-statistic:        | 1.317     |
-| Date:             | Wed, 02 Dec 2026 | Prob (F-statistic): | 0.251     |
-| Time:             | 12:56:52         | Log-Likelihood:     | -12067.   |
+| Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 0.251     |
+| Time:             | 14:20:30         | Log-Likelihood:     | -12067.   |
 | No. Observations: | 2442             | AIC:                | 2.414e+04 |
 | Df Residuals:     | 2440             | BIC:                | 2.415e+04 |
 | Df Model:         | 1                |                     |           |
@@ -364,8 +364,8 @@ fitted_model6.summary()
 | Dep. Variable:    | minutes          | R-squared:          | 0.006     |
 | Model:            | OLS              | Adj. R-squared:     | 0.006     |
 | Method:           | Least Squares    | F-statistic:        | 7.743     |
-| Date:             | Wed, 02 Dec 2026 | Prob (F-statistic): | 0.000445  |
-| Time:             | 12:56:52         | Log-Likelihood:     | -11872.   |
+| Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 0.000445  |
+| Time:             | 14:20:30         | Log-Likelihood:     | -11872.   |
 | No. Observations: | 2404             | AIC:                | 2.375e+04 |
 | Df Residuals:     | 2401             | BIC:                | 2.377e+04 |
 | Df Model:         | 2                |                     |           |
