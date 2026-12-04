@@ -153,8 +153,8 @@ best_of_3= best_of_3.dropna(subset=['minutes'])
 duration = best_of_3.groupby('surface')['minutes'].mean()
 ```
 
-I wanted to also plot the mean duration for each surface type using a
-bar chart to get a better feel for the differences before attempting to
+I wanted to plot the mean duration for each surface type using a bar
+chart to get a better feel for the differences before attempting to
 model it.
 
 ``` python
@@ -188,7 +188,7 @@ fitted_model2.summary()
 | Model:            | OLS              | Adj. R-squared:     | 0.011     |
 | Method:           | Least Squares    | F-statistic:        | 14.07     |
 | Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 8.39e-07  |
-| Time:             | 14:20:30         | Log-Likelihood:     | -12064.   |
+| Time:             | 14:23:13         | Log-Likelihood:     | -12064.   |
 | No. Observations: | 2444             | AIC:                | 2.413e+04 |
 | Df Residuals:     | 2441             | BIC:                | 2.415e+04 |
 | Df Model:         | 2                |                     |           |
@@ -236,7 +236,7 @@ fitted_model3.summary()
 | Model:            | OLS              | Adj. R-squared:     | 0.005     |
 | Method:           | Least Squares    | F-statistic:        | 12.77     |
 | Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 0.000360  |
-| Time:             | 14:20:30         | Log-Likelihood:     | -11873.   |
+| Time:             | 14:23:13         | Log-Likelihood:     | -11873.   |
 | No. Observations: | 2404             | AIC:                | 2.375e+04 |
 | Df Residuals:     | 2402             | BIC:                | 2.376e+04 |
 | Df Model:         | 1                |                     |           |
@@ -275,7 +275,7 @@ fitted_model4.summary()
 | Model:            | OLS              | Adj. R-squared:     | 0.014     |
 | Method:           | Least Squares    | F-statistic:        | 8.068     |
 | Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 1.47e-07  |
-| Time:             | 14:20:30         | Log-Likelihood:     | -11859.   |
+| Time:             | 14:23:13         | Log-Likelihood:     | -11859.   |
 | No. Observations: | 2404             | AIC:                | 2.373e+04 |
 | Df Residuals:     | 2398             | BIC:                | 2.377e+04 |
 | Df Model:         | 5                |                     |           |
@@ -326,7 +326,7 @@ fitted_model5.summary()
 | Model:            | OLS              | Adj. R-squared:     | 0.000     |
 | Method:           | Least Squares    | F-statistic:        | 1.317     |
 | Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 0.251     |
-| Time:             | 14:20:30         | Log-Likelihood:     | -12067.   |
+| Time:             | 14:23:13         | Log-Likelihood:     | -12067.   |
 | No. Observations: | 2442             | AIC:                | 2.414e+04 |
 | Df Residuals:     | 2440             | BIC:                | 2.415e+04 |
 | Df Model:         | 1                |                     |           |
@@ -365,7 +365,7 @@ fitted_model6.summary()
 | Model:            | OLS              | Adj. R-squared:     | 0.006     |
 | Method:           | Least Squares    | F-statistic:        | 7.743     |
 | Date:             | Fri, 04 Dec 2026 | Prob (F-statistic): | 0.000445  |
-| Time:             | 14:20:30         | Log-Likelihood:     | -11872.   |
+| Time:             | 14:23:13         | Log-Likelihood:     | -11872.   |
 | No. Observations: | 2404             | AIC:                | 2.375e+04 |
 | Df Residuals:     | 2401             | BIC:                | 2.377e+04 |
 | Df Model:         | 2                |                     |           |
@@ -418,4 +418,47 @@ fitted_model8.summary()
 
 ## Results
 
+When modeling the relationship between upsets and surface type my
+overall model p-value was not statistcally significant showing no real
+relationship between the different court types and the likelihood of an
+upset. For my surface type and match duration model I had a statistcally
+significant p-value with clay courts has the longest match duration.
+However, the R-squared for the model was only 0.011 so surface type does
+not completely explain differing match durations. I then ran my model on
+match duration and rank difference and found that rank duration is
+statistically significant with a coefficient of -0.0167 but it had an
+R-squared of 0.005 so the relationship was weak overall. In my model
+exploring the interaction between rank difference and surface type on
+match duration I found that the interaction between rank difference and
+grass courts were insignificant. I also found the interaction between
+rank difference and hard courts to be insignificant. Next I looked at
+how age difference affects match duration and found that age difference
+had no affect on match duration. I then looked at a model testing age
+difference and rank difference together as predictors for match duration
+and found that rank difference is a much more useful predictor for match
+duration. After, I looked at how the different tournament levels
+affected the likelihood of an upset and found that tournament level was
+a significantly significant predictor and that Grand Slams, Master 1000
+matches, and Olympic matches had the lowest odds for an upset. Finally,
+I looked at combining tournament type and surface type as predictors for
+upsets and found the model to be significantly significant with
+tournament level being the stronger predictor. Interestingly, accounting
+for surface type slightly changed the results for Master 1000s matches,
+making them no longer statistically significant.
+
 ## Discussion
+
+After running all my model, I found that court surface type was
+associated with match duration. I also found tournament level to be a
+solid predictor for upsets. I initially thought that age difference
+would be a solid predictor for match duration, figuring really old
+competitors would struggle against younger competitors but I was proven
+wrong as the model was not significant. I also found that rank
+difference was a significant for prediciting match duration which makes
+a lot of sense as someone in the top 10 is usually going to be able to
+beat someone near rank 100 relatively quickly.
+
+Some next steps for this project would be to look at these models within
+a larger data set. This model is only looking at the 2024 season. I
+would be interested to look at it over a 30 year period to see some of
+the patterns and how things have changed as well.
